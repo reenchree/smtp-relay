@@ -1,4 +1,4 @@
-FROM ruby:3.4.11-alpine3.24@sha256:aa205a3ebbf558c304cd135c197af8e80cf6c26193ec4b5862763562f1c38426 AS build
+FROM ruby:3.4.12-alpine3.24@sha256:68d60620b4458fc58c1e1d04a79ee26b85564fdd5387f3071ae077e2c56ae766 AS build
 WORKDIR /app
 COPY Gemfile Gemfile.lock ./
 RUN apk add --no-cache build-base \
@@ -7,7 +7,7 @@ RUN apk add --no-cache build-base \
  && bundle install --jobs 4 \
  && rm -rf /usr/local/bundle/cache
 
-FROM ruby:3.4.11-alpine3.24@sha256:aa205a3ebbf558c304cd135c197af8e80cf6c26193ec4b5862763562f1c38426
+FROM ruby:3.4.12-alpine3.24@sha256:68d60620b4458fc58c1e1d04a79ee26b85564fdd5387f3071ae077e2c56ae766
 WORKDIR /app
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY Gemfile Gemfile.lock ./
